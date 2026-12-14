@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f8f1" />
+  <title>LeafLens — Plant health screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="LeafLens home"><span class="brand-mark">✳</span> leaf<span>lens</span></a>
+    <nav><a href="#how">How it works</a><a href="#about">About the model</a><a class="nav-cta" href="#check">Try the demo <span>↗</span></a></nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> PLANT HEALTH, IN FOCUS</div>
+        <h1>A closer look<br>at <em>healthier</em> leaves.</h1>
+        <p class="hero-lede">Explore a CNN-powered approach to plant leaf screening. Add a clear leaf photo to see how an image classifier can help spot patterns.</p>
+        <a class="primary-button" href="#check">Check a leaf <span>↓</span></a>
+        <div class="hero-note"><span class="note-icon">⌁</span> A learning project for early screening, not diagnosis.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a healthy green leaf">
+        <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="leaf-illustration"><div class="leaf-shape"><i></i><b></b><span></span></div><div class="stem"></div></div>
+        <div class="art-tag tag-top"><span>✳</span> OBSERVE</div><div class="art-tag tag-bottom">GROW WITH CONFIDENCE <b>↗</b></div>
+        <div class="art-caption">Every leaf tells<br>a little story.</div>
+      </div>
+    </section>
+    <section class="checker" id="check">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> THE LEAF CHECK</div><h2>Let’s take a look.</h2></div><div class="step-count">01 <i> / </i> 02</div></div>
+      <div class="check-card">
+        <div class="upload-panel" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop a leaf image">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <div id="uploadPrompt" class="upload-prompt"><div class="upload-icon"><span>↑</span></div><h3>Drop a leaf photo here</h3><p>or <button id="browse" class="text-button" type="button">browse files</button> from your device</p><div class="file-hint">JPG, PNG or WEBP <span>·</span> up to 10 MB</div></div>
+          <div id="previewWrap" class="preview-wrap" hidden><img id="preview" alt="Selected leaf preview"><button id="removeImage" class="remove-image" type="button" aria-label="Remove image">×</button><div class="preview-label">YOUR LEAF PHOTO</div></div>
+        </div>
+        <div class="check-info"><div class="info-kicker">A SIMPLE FIRST STEP</div><h3>Start with a<br>clear photo.</h3><p>Choose a single leaf in good light. Keep it in focus and fill most of the frame for the best chance of useful results.</p><button id="analyze" class="analyze-button" disabled>Analyze leaf <span>→</span></button><div class="privacy-line"><span>⌑</span> Image is sent only to your local model server.</div></div>
+      </div>
+      <div id="result" class="result-card" hidden aria-live="polite"><div class="result-icon">✳</div><div><div class="info-kicker" id="resultKicker">CNN SCREENING</div><h3 id="resultTitle">Checking image…</h3><p id="resultText">Connecting to the local model.</p><div id="predictionList" class="prediction-list"></div><span class="result-status">SCREENING ONLY · NOT A DIAGNOSIS</span></div><button id="startOver" class="text-button">Try another image ↗</button></div>
+    </section>
+    <section class="how" id="how"><div class="eyebrow"><span></span> BUILT AROUND CAREFUL SCREENING</div><h2>From image to insight,<br><em>one step at a time.</em></h2><div class="steps"><article><div class="step-number">01</div><div class="step-icon">▧</div><h3>Share a leaf image</h3><p>A clear, well-lit photo gives an image model more detail to work with.</p></article><article><div class="step-number">02</div><div class="step-icon">⌘</div><h3>A CNN looks for patterns</h3><p>A convolutional neural network can learn visual patterns from labelled leaf examples.</p></article><article><div class="step-number">03</div><div class="step-icon">↗</div><h3>Use results thoughtfully</h3><p>A prediction can guide a closer look, but it cannot replace expert advice.</p></article></div></section>
+    <section class="model-note" id="about"><div class="note-symbol">✳</div><div><div class="eyebrow">A NOTE ON THE MODEL</div><h2>Useful clues.<br>Thoughtful decisions.</h2></div><p>This project is designed as an educational screening aid. Model performance depends on representative labelled images, careful data splitting, and validation across different plants and conditions. It is not a definitive diagnosis.</p></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">✳</span> leaf<span>lens</span></a><span>Made for curious growers. <b>·</b> A plant leaf classification project</span><a href="#home">Back to top ↑</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
